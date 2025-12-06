@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://bsukou8bft72v"]
+
+[ext_resource type="Script" uid="uid://bsojjw5mg4o3x" path="res://Player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dycixw883kttv" path="res://assets/player/player_idle.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(12, 18)
+
+[sub_resource type="CircleShape2D" id="2"]
+radius = 24.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1")
+speed = null
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+offset = Vector2(0, -6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("1")
+
+[node name="InteractArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("2")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.5, 1.5)

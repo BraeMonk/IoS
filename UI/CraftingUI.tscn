@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://UI/CraftingUI.gd" id=1]
+
+[node name="CraftingUI" type="CanvasLayer"]
+script = ExtResource("1")
+
+[node name="Panel" type="Panel" parent="."]
+anchor_right = 0.35
+anchor_bottom = 0.35
+offset_left = 10.0
+offset_top = 10.0
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+
+[node name="Text" type="Label" parent="Panel/VBox"]
+text = "Raft cost: 20 wood."
+
+[node name="Craft" type="Button" parent="Panel/VBox"]
+text = "Craft Raft"
